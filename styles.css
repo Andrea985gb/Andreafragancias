@@ -1,0 +1,239 @@
+/* styles.css */
+
+/* Variables y Estilos Base */
+:root {
+  --color-primario: #000000;
+  --color-secundario: #6f00ff; /* Púrpura oscuro, relacionado con perfumes */
+  --color-acento: #ff69b4; /* Rosa/Fucsia, como el logo */
+  --color-fondo: #ffffff;
+  --color-texto: #333333;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* Estilo del Logotipo */
+.logo-container {
+  display: flex;
+  align-items: center;
+  /* Simula el Link: para volver a Home */
+  cursor: pointer; 
+}
+
+.logo-imagen {
+  /* Asumiendo que la imagen_f84d96.png se guarda como logo.png en public/img */
+  width: 100px; 
+  height: 100px;
+  margin-right: 15px;
+}
+
+.logo-texto h1 {
+  font-family: 'Georgia', serif;
+  font-size: 2.5em;
+  color: var(--color-primario); /* Negro en el header */
+  margin: 0;
+  line-height: 1;
+}
+
+.logo-texto p {
+  font-family: Arial, sans-serif;
+  font-size: 0.8em;
+  color: var(--color-acento);
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* --- Menú de Hamburguesa --- */
+.menu-hamburguesa {
+  background-color: var(--color-fondo); /* Fondo blanco para el header */
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-icon {
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 1001;
+  color: var(--color-primario);
+}
+
+.nav-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 250px;
+  background-color: var(--color-primario);
+  padding-top: 80px; /* Espacio para el header */
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+  z-index: 1000;
+  text-align: left;
+}
+
+.nav-menu.open {
+  transform: translateX(0);
+}
+
+.nav-menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.nav-menu li a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 15px 20px;
+  border-bottom: 1px solid #333;
+}
+
+.nav-menu li a:hover {
+  background-color: var(--color-secundario);
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 999;
+    cursor: pointer;
+}
+.overlay.open {
+    display: block;
+}
+
+/* --- Estilos de las Tarjetas de Fragancia (Animación) --- */
+.fragancia-card-container {
+    /* Contenedor que permite el volteo */
+    width: 250px; 
+    height: 350px; 
+    margin: 15px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.fragancia-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.fragancia-card-container.flipped .fragancia-card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.card-front {
+    background-color: var(--color-fondo);
+}
+
+.card-back {
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+    transform: rotateY(180deg);
+    text-align: left;
+}
+
+.card-front img {
+    width: 100px; 
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+.card-back h4 {
+    margin-top: 0;
+}
+
+/* --- Estilos de las Secciones de Contenido --- */
+#app-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.seccion-pagina {
+    padding: 40px 0;
+}
+.seccion-fragancia {
+  border: 1px solid #ddd;
+  margin: 30px 0;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #f0f8ff;
+}
+.fragancia-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.seccion-fragancia h3 {
+    color: var(--color-secundario);
+    border-bottom: 2px solid var(--color-acento);
+    padding-bottom: 10px;
+}
+
+/* --- Formulario --- */
+.formulario-cliente {
+    padding: 20px;
+    border-top: 2px solid var(--color-acento);
+    margin-top: 30px;
+    background-color: #f9f9f9;
+}
+.formulario-cliente form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+}
+.formulario-cliente input, .formulario-cliente select, .formulario-cliente button {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+.formulario-cliente button {
+    background-color: var(--color-secundario);
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+/* --- Footer --- */
+footer {
+    padding: 20px;
+    background-color: var(--color-primario);
+    color: white;
+    margin-top: 40px;
+    text-align: center;
+}
